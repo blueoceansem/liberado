@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Landing page
+- Single LP in src/routes/index.tsx; hero A/B copy chosen by `?v=a|b|c|d` search param (default a) and saved with each lead — lets marketing test headlines without code changes.
+- Demo requests are stored in `public.demo_requests` via anon insert-only RLS; nobody can read them from the browser.
