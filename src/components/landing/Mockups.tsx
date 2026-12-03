@@ -9,13 +9,13 @@ function Window({ title, children }: { title: string; children: React.ReactNode 
         <span className="size-2.5 rounded-full bg-brand" />
         <span className="ml-3 truncate text-[11px] text-muted-foreground">{title}</span>
       </div>
-      <div className="p-5 text-navy">{children}</div>
+      <div className="p-4 text-navy sm:p-5">{children}</div>
     </div>
   );
 }
 
 const Row = ({ icon: I, label, status, warn }: { icon: typeof FileText; label: string; status: string; warn?: boolean }) => (
-  <div className="flex items-center justify-between gap-3 rounded-xl border border-border px-3 py-2.5">
+  <div className="flex min-w-0 items-center justify-between gap-3 rounded-xl border border-border px-3 py-2.5">
     <span className="flex min-w-0 items-center gap-2.5 text-xs font-medium">
       <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-brand/15 text-brand"><I className="size-3.5" /></span>
       <span className="truncate">{label}</span>
@@ -38,7 +38,7 @@ export function HeroMockup() {
           <p className="text-[11px] text-muted-foreground">Resultado da consulta · CPF ***.482.***-09</p>
           <p className="truncate text-sm font-semibold">Mariana S. Oliveira</p>
         </div>
-        <span className="ml-auto rounded-full bg-brand/15 px-3 py-1 text-[10px] font-semibold">Concluída em 18s</span>
+        <span className="ml-auto shrink-0 whitespace-nowrap rounded-full bg-brand/15 px-2.5 py-1 text-[10px] font-semibold">Concluída em 18s</span>
       </div>
       <div className="mt-4 grid grid-cols-3 gap-2 text-center">
         {[["7", "Categorias"], ["5", "Certidões"], ["1", "Atenção"]].map(([n, l]) => (
@@ -66,7 +66,7 @@ export function PersonMockup() {
   return (
     <Window title="Consulta pessoa física">
       <p className="text-xs text-muted-foreground">Categorias consultadas</p>
-      <div className="mt-3 grid gap-2">
+      <div className="mt-3 grid grid-cols-1 gap-2">
         <Row icon={Scale} label="Antecedentes criminais (federal)" status="Nada consta" />
         <Row icon={Scale} label="Antecedentes criminais (estadual)" status="Nada consta" />
         <Row icon={ShieldCheck} label="Mandados de prisão" status="Nada consta" />

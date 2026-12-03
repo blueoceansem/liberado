@@ -98,19 +98,20 @@ function Header() {
   const [menu, setMenu] = useState(false);
   return (
     <header className="fixed inset-x-0 top-4 z-50 px-4">
-      <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 rounded-full bg-card/90 py-2.5 pl-6 pr-2.5 shadow-lg backdrop-blur-md">
-        <a href="#topo" className="shrink-0"><img src={logo.url} alt="Liberado" className="h-7 w-auto" /></a>
+      <div className="mx-auto flex max-w-5xl items-center justify-between gap-4 rounded-full bg-card/90 py-2 pl-5 pr-2 sm:py-2.5 sm:pl-6 sm:pr-2.5 shadow-lg backdrop-blur-md">
+        <a href="#topo" className="shrink-0"><img src={logo.url} alt="Liberado" className="h-6 w-auto sm:h-7" /></a>
         <nav className="hidden items-center gap-7 md:flex">
           {NAV.map(([l, h]) => <a key={h} href={h} className="text-sm font-medium text-navy transition hover:text-brand">{l}</a>)}
         </nav>
         <div className="flex items-center gap-2">
-          <button onClick={open} className="rounded-full bg-cta px-5 py-2.5 text-sm font-semibold text-cta-foreground transition hover:brightness-95">Solicitar demonstração</button>
+          <button onClick={open} className="hidden rounded-full bg-cta px-5 py-2.5 text-sm sm:inline-flex font-semibold text-cta-foreground transition hover:brightness-95">Solicitar demonstração</button>
           <button className="grid size-10 place-items-center rounded-full text-navy md:hidden" onClick={() => setMenu(!menu)} aria-label="Menu"><Menu className="size-5" /></button>
         </div>
       </div>
       {menu && (
         <nav className="mx-auto mt-2 grid max-w-5xl gap-1 rounded-3xl bg-card p-4 shadow-lg md:hidden">
           {NAV.map(([l, h]) => <a key={h} href={h} onClick={() => setMenu(false)} className="rounded-xl px-4 py-2.5 text-sm font-medium text-navy hover:bg-secondary">{l}</a>)}
+          <button onClick={() => { setMenu(false); open(); }} className="mt-2 rounded-full bg-cta px-5 py-3 text-sm font-semibold text-cta-foreground">Solicitar demonstração</button>
         </nav>
       )}
     </header>
@@ -120,21 +121,21 @@ function Header() {
 function Hero({ v }: { v: VKey }) {
   const c = VARIANTS[v];
   return (
-    <section id="topo" className="relative overflow-hidden bg-navy pb-36 pt-36 text-primary-foreground lg:pb-44">
+    <section id="topo" className="relative overflow-hidden bg-navy pb-28 pt-28 text-primary-foreground sm:pb-36 sm:pt-36 lg:pb-44">
       <img src={heroImg.url} alt="" fetchPriority="high" className="absolute inset-0 h-full w-full object-cover opacity-35" />
       <div className="absolute inset-0 bg-linear-to-r from-navy via-navy/90 to-navy/40" />
       <div className="animate-glow absolute -left-40 top-20 size-[30rem] rounded-full bg-brand/25 blur-3xl" />
-      <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-6 lg:grid-cols-[1.05fr_1fr]">
+      <div className="relative mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-5 sm:px-6 lg:grid-cols-[1.05fr_1fr]">
         <div>
           <Reveal><Eyebrow>{c.eyebrow}</Eyebrow></Reveal>
-          <Reveal delay={100}><h1 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight sm:text-5xl lg:text-[3.4rem]">{c.headline}</h1></Reveal>
-          <Reveal delay={200}><p className="mt-6 max-w-xl text-lg leading-relaxed text-primary-foreground/75">{c.sub}</p></Reveal>
+          <Reveal delay={100}><h1 className="mt-5 text-[2rem] font-extrabold leading-[1.1] tracking-tight sm:text-5xl lg:text-[3.4rem]">{c.headline}</h1></Reveal>
+          <Reveal delay={200}><p className="mt-5 max-w-xl text-base leading-relaxed sm:text-lg text-primary-foreground/75">{c.sub}</p></Reveal>
           <Reveal delay={300} className="mt-9 flex flex-col items-start gap-3">
-            <Cta />
+            <Cta className="w-full sm:w-auto" />
             <p className="text-xs text-primary-foreground/55">Conheça o sistema na prática com nosso time comercial.</p>
           </Reveal>
         </div>
-        <Reveal delay={250} className="relative">
+        <Reveal delay={250} className="relative min-w-0">
           <div className="animate-float"><HeroMockup /></div>
           <div className="absolute -bottom-6 -left-6 hidden items-center gap-3 rounded-2xl bg-card px-4 py-3 text-navy shadow-xl sm:flex">
             <span className="grid size-9 animate-icon place-items-center rounded-xl bg-brand/15 text-brand"><Zap className="size-4" /></span>
@@ -151,12 +152,12 @@ const BRANDS = ["JBS", "Haganá", "Super Muffato", "Angeloni", "Marisa", "Drogar
 function Proof() {
   return (
     <section className="curve-top relative -mt-16 bg-background pb-20 pt-20">
-      <div className="mx-auto max-w-6xl px-6">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
         <Reveal><h2 className="max-w-2xl text-2xl font-bold tracking-tight text-navy sm:text-3xl">Centenas de empresas já utilizam o sistema Liberado App.</h2></Reveal>
         <Reveal delay={150} className="relative mt-10 overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]">
           <div className="animate-marquee flex w-max gap-4">
             {[...BRANDS, ...BRANDS].map((b, i) => (
-              <div key={i} className="grid h-24 w-52 shrink-0 place-items-center rounded-2xl bg-navy text-xl font-bold tracking-tight text-primary-foreground">{b}</div>
+              <div key={i} className="grid h-20 w-44 sm:h-24 sm:w-52 text-lg sm:text-xl shrink-0 place-items-center rounded-2xl bg-navy font-bold tracking-tight text-primary-foreground">{b}</div>
             ))}
           </div>
         </Reveal>
@@ -174,11 +175,11 @@ const PAINS = [
 function Cost() {
   return (
     <section id="problema" className="bg-background py-20">
-      <div className="mx-auto max-w-6xl px-6">
-        <Reveal className="text-center"><h2 className="mx-auto max-w-3xl text-3xl font-bold tracking-tight text-navy sm:text-4xl">Quanto tempo sua empresa ainda perde consultando antecedentes?</h2></Reveal>
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+        <Reveal className="text-center"><h2 className="mx-auto max-w-3xl text-[1.7rem] leading-tight font-bold tracking-tight text-navy sm:text-4xl sm:leading-tight">Quanto tempo sua empresa ainda perde consultando antecedentes?</h2></Reveal>
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {PAINS.map((p, i) => (
-            <Reveal key={p.t} delay={i * 120} className="group rounded-3xl bg-navy p-8 text-primary-foreground transition hover:-translate-y-1.5">
+            <Reveal key={p.t} delay={i * 120} className="group rounded-3xl bg-navy p-6 sm:p-8 text-primary-foreground transition hover:-translate-y-1.5">
               <div className="flex items-center justify-between">
                 <span className="grid size-12 place-items-center rounded-2xl bg-brand/15 text-brand"><p.icon className="size-5 animate-icon" style={{ animationDelay: `${i * 400}ms` }} /></span>
                 <span className="text-sm font-semibold text-primary-foreground/30">0{i + 1}</span>
@@ -198,9 +199,9 @@ function Shift() {
     <section id="solucao" className="curve-top relative overflow-hidden bg-navy py-24 text-primary-foreground">
       <img src={teamImg.url} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-15" />
       <div className="absolute inset-0 bg-linear-to-b from-navy/70 to-navy" />
-      <div className="relative mx-auto max-w-6xl px-6">
+      <div className="relative mx-auto max-w-6xl px-5 sm:px-6">
         <Reveal className="max-w-3xl border-l-2 border-brand pl-6">
-          <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Substitua horas de pesquisas manuais por consultas em segundos.</h2>
+          <h2 className="text-[1.7rem] leading-tight font-bold tracking-tight sm:text-4xl sm:leading-tight">Substitua horas de pesquisas manuais por consultas em segundos.</h2>
           <p className="mt-5 text-lg leading-relaxed text-primary-foreground/70">Com o sistema do Liberado App, sua equipe informa o CPF ou CNPJ, escolhe quais informações deseja verificar e recebe os resultados e certidões em um único relatório, sem precisar consultar vários sites.</p>
         </Reveal>
         <div className="mt-14 grid gap-6 md:grid-cols-2">
@@ -212,7 +213,7 @@ function Shift() {
               ))}
             </ul>
           </Reveal>
-          <Reveal delay={150} className="relative rounded-3xl bg-card p-8 text-navy shadow-2xl">
+          <Reveal delay={150} className="relative rounded-3xl bg-card p-6 sm:p-8 text-navy shadow-2xl">
             <span className="absolute -top-3 right-6 rounded-full bg-cta px-3 py-1 text-xs font-semibold text-cta-foreground">Liberado App</span>
             <p className="text-sm font-semibold uppercase tracking-wide text-brand">Com o Liberado App</p>
             <ul className="mt-6 space-y-4">
@@ -240,12 +241,12 @@ const FEATURES = [
 function Pillars() {
   return (
     <section id="recursos" className="curve-top relative -mt-12 bg-background py-24">
-      <div className="mx-auto max-w-6xl px-6">
-        <Reveal className="text-center"><h2 className="mx-auto max-w-3xl text-3xl font-bold tracking-tight text-navy sm:text-4xl">Um sistema para consultar, verificar e analisar informações.</h2></Reveal>
-        <div className="mt-20 space-y-24">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+        <Reveal className="text-center"><h2 className="mx-auto max-w-3xl text-[1.7rem] leading-tight font-bold tracking-tight text-navy sm:text-4xl sm:leading-tight">Um sistema para consultar, verificar e analisar informações.</h2></Reveal>
+        <div className="mt-14 space-y-20 sm:mt-20 sm:space-y-24">
           {FEATURES.map((f, i) => (
-            <div key={f.tag} className="grid items-center gap-12 lg:grid-cols-2">
-              <Reveal className={i % 2 ? "lg:order-2" : ""}>
+            <div key={f.tag} className="grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-12">
+              <Reveal className={`min-w-0 ${i % 2 ? "lg:order-2" : ""}`}>
                 <span className="inline-block rounded-full bg-brand/15 px-3 py-1 text-[11px] font-semibold tracking-wide text-navy">{f.tag}</span>
                 <h3 className="mt-5 text-2xl font-bold tracking-tight text-navy sm:text-3xl">{f.h}</h3>
                 <p className="mt-4 leading-relaxed text-muted-foreground">{f.p}</p>
@@ -253,8 +254,8 @@ function Pillars() {
                   <span className="grid size-6 shrink-0 place-items-center rounded-full bg-brand text-primary-foreground"><Check className="size-3.5" /></span>{f.i}
                 </p>
               </Reveal>
-              <Reveal delay={150} className={`relative ${i % 2 ? "lg:order-1" : ""}`}>
-                <div className="absolute -inset-4 -z-0 rounded-[2rem] bg-brand/10" />
+              <Reveal delay={150} className={`relative min-w-0 ${i % 2 ? "lg:order-1" : ""}`}>
+                <div className="absolute -inset-2 sm:-inset-4 -z-0 rounded-[2rem] bg-brand/10" />
                 <div className="relative"><f.M /></div>
               </Reveal>
             </div>
@@ -274,11 +275,11 @@ const CASES = [
 function Cases() {
   return (
     <section id="cases" className="curve-top bg-navy py-24 text-primary-foreground">
-      <div className="mx-auto max-w-6xl px-6">
-        <Reveal><h2 className="max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl">Como empresas brasileiras utilizam o sistema Liberado App.</h2></Reveal>
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+        <Reveal><h2 className="max-w-3xl text-[1.7rem] leading-tight font-bold tracking-tight sm:text-4xl sm:leading-tight">Como empresas brasileiras utilizam o sistema Liberado App.</h2></Reveal>
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {CASES.map((c, i) => (
-            <Reveal key={c.t} delay={i * 120} className="flex flex-col rounded-3xl bg-navy-soft p-8 transition hover:-translate-y-1.5">
+            <Reveal key={c.t} delay={i * 120} className="flex flex-col rounded-3xl bg-navy-soft p-6 sm:p-8 transition hover:-translate-y-1.5">
               <span className="grid size-12 place-items-center rounded-2xl bg-brand/15 text-brand"><c.icon className="size-5 animate-icon" style={{ animationDelay: `${i * 400}ms` }} /></span>
               <p className="mt-6 text-xs font-semibold uppercase tracking-wide text-brand">Case 0{i + 1} — {c.k}</p>
               <h3 className="mt-2 text-xl font-bold">{c.t}</h3>
@@ -294,10 +295,10 @@ function Cases() {
 function Fit() {
   return (
     <section className="curve-top relative -mt-12 bg-background py-24">
-      <div className="mx-auto max-w-6xl px-6">
-        <Reveal className="text-center"><h2 className="text-3xl font-bold tracking-tight text-navy sm:text-4xl">O sistema do Liberado App é indicado para sua empresa?</h2></Reveal>
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+        <Reveal className="text-center"><h2 className="text-[1.7rem] leading-tight font-bold tracking-tight text-navy sm:text-4xl sm:leading-tight">O sistema do Liberado App é indicado para sua empresa?</h2></Reveal>
         <div className="mt-14 grid gap-6 md:grid-cols-2">
-          <Reveal className="rounded-3xl bg-card p-8 shadow-sm ring-2 ring-brand/40">
+          <Reveal className="rounded-3xl bg-card p-6 sm:p-8 shadow-sm ring-2 ring-brand/40">
             <p className="text-sm font-bold uppercase tracking-wide text-brand">Ideal para empresas que...</p>
             <ul className="mt-6 space-y-4">
               {["Realizam dezenas ou centenas de contratações todos os meses.", "Precisam consultar antecedentes de forma recorrente em sua operação.", "Possuem equipes que ainda realizam pesquisas e verificações manuais.", "Precisam verificar dados de candidatos, terceiros ou fornecedores."].map((t) => (
@@ -331,8 +332,8 @@ function Faq() {
   const [open, setOpen] = useState<number | null>(0);
   return (
     <section id="faq" className="bg-background pb-24">
-      <div className="mx-auto max-w-3xl px-6">
-        <Reveal className="text-center"><Eyebrow>FAQ</Eyebrow><h2 className="mt-3 text-3xl font-bold tracking-tight text-navy sm:text-4xl">Perguntas frequentes</h2></Reveal>
+      <div className="mx-auto max-w-3xl px-5 sm:px-6">
+        <Reveal className="text-center"><Eyebrow>FAQ</Eyebrow><h2 className="mt-3 text-[1.7rem] leading-tight font-bold tracking-tight text-navy sm:text-4xl sm:leading-tight">Perguntas frequentes</h2></Reveal>
         <div className="mt-12 space-y-3">
           {FAQ.map(([q, a], i) => (
             <Reveal key={q} delay={i * 60} className="overflow-hidden rounded-2xl bg-card shadow-sm">
@@ -353,12 +354,12 @@ function Faq() {
 function Closing() {
   return (
     <section className="bg-background pb-24">
-      <div className="mx-auto max-w-6xl px-6">
-        <Reveal className="relative overflow-hidden rounded-[2.5rem] bg-navy px-8 py-16 text-center text-primary-foreground sm:px-16">
+      <div className="mx-auto max-w-6xl px-5 sm:px-6">
+        <Reveal className="relative overflow-hidden rounded-[2.5rem] bg-navy px-6 py-14 text-center sm:py-16 text-primary-foreground sm:px-16">
           <div className="animate-glow absolute -right-20 -top-20 size-80 rounded-full bg-brand/30 blur-3xl" />
           <div className="animate-glow absolute -bottom-24 -left-16 size-72 rounded-full bg-cta/15 blur-3xl" />
           <div className="relative">
-            <h2 className="mx-auto max-w-3xl text-3xl font-bold tracking-tight sm:text-4xl">Conheça o sistema que realiza suas consultas em segundos.</h2>
+            <h2 className="mx-auto max-w-3xl text-[1.7rem] leading-tight font-bold tracking-tight sm:text-4xl sm:leading-tight">Conheça o sistema que realiza suas consultas em segundos.</h2>
             <p className="mx-auto mt-5 max-w-2xl text-lg text-primary-foreground/70">Veja como o Liberado App funciona na prática e descubra como automatizar as verificações de acordo com a demanda da sua empresa.</p>
             <div className="mt-9 flex flex-col items-center gap-3">
               <Cta />

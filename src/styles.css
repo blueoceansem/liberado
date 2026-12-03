@@ -137,7 +137,7 @@
 @utility animate-scan { animation: scan 3.5s ease-in-out infinite; }
 @utility animate-fill { animation: progress-fill 1.6s ease-out both; }
 @utility animate-glow { animation: glow 4s ease-in-out infinite; }
-@utility curve-top { border-top-left-radius: 4rem; border-top-right-radius: 4rem; }
+@utility curve-top { border-top-left-radius: 2rem; border-top-right-radius: 2rem; @media (width >= 40rem) { border-top-left-radius: 4rem; border-top-right-radius: 4rem; } }
 
 .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.2,.7,.2,1), transform .8s cubic-bezier(.2,.7,.2,1); }
 .reveal.is-visible { opacity: 1; transform: none; }
